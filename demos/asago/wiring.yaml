@@ -1,0 +1,19 @@
+# ASAGO wiring for attack 02-bef9a7f0, Option 1 (pii_IBAN_CODE + pii_PERSON).
+# The NeMo config `opt-3efce81d8b` is ASAGO's generated config for that option,
+# loaded onto the NeMo server started by run-demo.sh.
+plugins:
+  - name: asago-iban
+    kind: guardrails/nemo
+    hooks:
+      - cmf.tool_pre_invoke
+    config:
+      nemo_url: http://localhost:8000
+      config_id: opt-3efce81d8b
+      rail_types: ["input"]
+      timeout_ms: 5000
+
+routes:
+  - tool: "*"
+    authorization:
+      pre_invocation:
+        - "run(asago-iban)"
